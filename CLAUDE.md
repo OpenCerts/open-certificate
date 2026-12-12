@@ -21,6 +21,9 @@ schema/<type>/<version>/
   context.json     # JSON-LD @context — W3C VC versions ONLY (required for signing)
   changelog        # human notes for the version
   schema.test.js   # tests for that version
+schema/vocab/
+  vocab.jsonld     # the OpenCerts vocabulary: defines every opencerts: term the contexts use
+  vocab.test.js    # fails if a context uses an opencerts: term vocab.jsonld does not define
 src/index.js       # the openCert.* library (issue/validate/verify/obfuscate)
 test/oa-compat.js  # Ajv shim used by the OpenAttestation transcript tests
 scripts/publishSchema.sh  # builds public/ for hosting
@@ -60,7 +63,7 @@ Modern OpenAttestation removed custom-schema registration (`addSchema`), so the 
 
 ## Hosting / deployment
 
-- `scripts/publishSchema.sh` builds `public/` from `schema/`: `schema.json` → `index.json`, plus `example.json` and `context.json`. (`public/` is gitignored build output.)
+- `scripts/publishSchema.sh` builds `public/` from `schema/`: `schema.json` → `index.json`, plus `example.json` and `context.json`, and `schema/vocab/vocab.jsonld` → `vocab/index.json`. (`public/` is gitignored build output.)
 - **`.github/workflows/deploy-schema.yml`** syncs `public/` to S3 (behind CloudFront) and invalidates:
   - **dev**: auto on push to `develop` (`DEV_*` secrets).
   - **prod**: manual only — run the workflow from `master` (`AWS_*` secrets).
@@ -85,6 +88,7 @@ Modern OpenAttestation removed custom-schema registration (`addSchema`), so the 
 - **`$id` is not uniform.** `transcripts/1.0`–`2.2` use a bare `opencerts/vX.Y` id; `transcripts/3.0`, `testimonials/*` and `certificate-of-awards/*` use the hosted URL. `src/index.js` keys its validator cache on `$id`, so don't change the old ones.
 - **W3C VC: `credentialSubject.type` is mandatory** (`Transcript` / `Testimonial` / `CertificateOfAward`). `context.json` defines the OpenCerts terms inside that type-scoped `@context`, so without the type nothing resolves and signing fails with "Safe mode validation error". The schemas enforce it so the failure surfaces at validation rather than at issuance.
 - **W3C VC: there is deliberately no `@vocab`, and every described object sets `additionalProperties: false` except `recipient` and `transcript[]` items in `transcripts/3.0`.** A field nobody declared has no IRI, so it cannot be canonicalised and the credential cannot be signed ("Safe mode validation error"). Closed objects make the schema reject it first. `recipient` and `transcript[]` items stay open because issuers rely on extra fields there with issuer-specific meanings; those fields must be defined in an issuer-hosted context listed after the OpenCerts one. The transcripts 3.0 suite asserts that the schema accepts nothing that cannot be signed once such a context is present. Freeform content goes in `additionalData` (`@type: "@json"`). The document root stays open — it is the W3C VC envelope, and closing it would reject standard VC properties the schemas do not list. **If you add a field to `schema.json`, add it to `context.json` too, or documents using it cannot be signed.**
+- **Every `opencerts:` term in a `context.json` must be defined in `schema/vocab/vocab.jsonld`** (label, definition, expected value, and the document types whose context uses it, in `usedIn`). `schema/vocab/vocab.test.js` fails otherwise, and also if `usedIn` or the expected value disagrees with the contexts. The term IRIs (`https://schema.opencerts.io/vocab#<term>`) are inside every signed credential, so a term's name can never change; only its definition can be corrected.
 - **W3C VC: `credentialStatus` and `renderMethod` are fully typed.** `credentialStatus` is a Bitstring Status List entry (`type`/`statusPurpose`/`statusListIndex`/`statusListCredential` all required) — a partial entry used to pass the schema and then be rejected by TrustVC at signing. `renderMethod` entries require `id`/`type`/`templateName`, mirroring what `$template` required as `url`/`type`/`name`. Only the W3C VC 2.0 status type is allowed; TrustVC also accepts `StatusList2021Entry` and `TransferableRecords`, which these schemas deliberately exclude.
 - **`additionalData` is freeform** and exists on all three W3C VC schemas (added to `testimonials/2.0` and `certificate-of-awards/2.0`, whose `1.0` had no freeform field) (`@type: "@json"` in the context) — arbitrary content (`images`, `npfa`, …) is valid without defining each field.
 - The certificate/testimonial signatory image field is **`signatureImage`**, not `signature` (a JSON-LD term can't redefine itself inside its own scope, which breaks canonicalization).

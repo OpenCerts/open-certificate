@@ -51,8 +51,16 @@ jobs:
         env:
           BUCKET: ${{ github.ref == 'refs/heads/master' && secrets.SCHEMA_S3_BUCKET || secrets.DEV_SCHEMA_S3_BUCKET }}
         run: |
+          # The vocabulary is uploaded on its own below, so sync does not give
+          # it the application/json type it guesses from the .json extension.
           aws s3 sync public/ "s3://${BUCKET}/" \
             --delete \
+            --exclude "vocab/index.json" \
+            --cache-control "public, max-age=300"
+          # Served at /vocab (the CloudFront function rewrites it), so the
+          # extension says nothing to the client: set the JSON-LD type.
+          aws s3 cp public/vocab/index.json "s3://${BUCKET}/vocab/index.json" \
+            --content-type "application/ld+json" \
             --cache-control "public, max-age=300"
 
       - name: Invalidate CloudFront

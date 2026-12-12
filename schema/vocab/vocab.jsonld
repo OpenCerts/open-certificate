@@ -1,0 +1,471 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "opencerts": "https://schema.opencerts.io/vocab#",
+    "schema": "https://schema.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "label": "rdfs:label",
+    "comment": "rdfs:comment",
+    "isDefinedBy": { "@id": "rdfs:isDefinedBy", "@type": "@id" },
+    "range": { "@id": "schema:rangeIncludes", "@type": "@id", "@container": "@set" },
+    "usedIn": { "@id": "opencerts:usedIn", "@type": "@id", "@container": "@set" },
+    "versionInfo": "owl:versionInfo"
+  },
+  "@graph": [
+    {
+      "@id": "https://schema.opencerts.io/vocab",
+      "@type": "owl:Ontology",
+      "label": "OpenCerts Vocabulary",
+      "comment": "Definitions of the terms in the opencerts namespace (https://schema.opencerts.io/vocab#) used by the OpenCerts W3C Verifiable Credential contexts: transcripts/3.0, testimonials/2.0 and certificate-of-awards/2.0. Each term is defined once, however many document types use it. Terms the contexts take from schema.org (name, description, url, email, phone) are defined by schema.org and are not repeated here.",
+      "versionInfo": "Draft"
+    },
+
+    {
+      "@id": "opencerts:Transcript",
+      "@type": "rdfs:Class",
+      "label": "Transcript",
+      "comment": "An academic transcript: the record of a qualification awarded to a recipient, with the courses or modules taken and the results achieved. It is the type of the credentialSubject of an OpenCerts transcript credential.",
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:Testimonial",
+      "@type": "rdfs:Class",
+      "label": "Testimonial",
+      "comment": "A testimonial: a written statement by a referee about a recipient's character, conduct or achievements, issued by an institution. It is the type of the credentialSubject of an OpenCerts testimonial credential.",
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:CertificateOfAward",
+      "@type": "rdfs:Class",
+      "label": "Certificate of Award",
+      "comment": "A certificate recording an award given to a recipient, or the recipient's participation in a course or activity. It is the type of the credentialSubject of an OpenCerts certificate of award credential.",
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+
+    {
+      "@id": "opencerts:achievementArea",
+      "@type": "rdf:Property",
+      "label": "Achievement area",
+      "comment": "What the recipient achieved, and in what: the name of the co-curricular activity (CCA), Community Involvement Programme (CIP), project or competition, and the achievement.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:achievementDate",
+      "@type": "rdf:Property",
+      "label": "Achievement date",
+      "comment": "The exact date of the achievement or of graduation.",
+      "range": ["schema:Date"],
+      "usedIn": ["opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:achievementYear",
+      "@type": "rdf:Property",
+      "label": "Achievement year",
+      "comment": "The year of the achievement or of graduation, for when the exact date is not given.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:additionalData",
+      "@type": "rdf:Property",
+      "label": "Additional data",
+      "comment": "Freeform data the issuer adds to the credential, such as images or issuer-specific fields. The value is a JSON object carried as-is (a JSON literal), so the fields inside it need no definitions of their own.",
+      "range": ["rdf:JSON"],
+      "usedIn": ["opencerts:Transcript", "opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:admissionDate",
+      "@type": "rdf:Property",
+      "label": "Admission date",
+      "comment": "The date the recipient was admitted to the course or programme.",
+      "range": ["schema:DateTime"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:attainmentDate",
+      "@type": "rdf:Property",
+      "label": "Attainment date",
+      "comment": "The date the qualification was awarded to the recipient.",
+      "range": ["schema:DateTime"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:award",
+      "@type": "rdf:Property",
+      "label": "Award",
+      "comment": "Details of the award: the school or institute, what was achieved, and when.",
+      "range": ["rdfs:Resource"],
+      "usedIn": ["opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:category",
+      "@type": "rdf:Property",
+      "label": "Skill category",
+      "comment": "The category of a skill or competency in its skills framework, such as Technical Skills and Competencies (TSC) or Critical Core Skills (CCS).",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:code",
+      "@type": "rdf:Property",
+      "label": "Framework code",
+      "comment": "The code of a qualification level or field of study in the framework named by frameworkName.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:competencyCode",
+      "@type": "rdf:Property",
+      "label": "Competency code",
+      "comment": "The code of a skill or competency in its skills framework.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:competencyDescription",
+      "@type": "rdf:Property",
+      "label": "Competency description",
+      "comment": "A description of the skill or competency.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:competencyLevel",
+      "@type": "rdf:Property",
+      "label": "Competency level",
+      "comment": "The proficiency level the recipient reached in the skill or competency, in the form its framework uses: for example a numeric proficiency level from 1 upwards for Technical Skills and Competencies, or basic, intermediate or advanced for Critical Core Skills.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:competencyLevelDescription",
+      "@type": "rdf:Property",
+      "label": "Competency level description",
+      "comment": "A description of what the competency level means.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:content",
+      "@type": "rdf:Property",
+      "label": "Testimonial content",
+      "comment": "The text of the testimonial, as the referee wrote it. No structure is required: it may be a string of plain text, Markdown, HTML or XML, or a structured object, and may have several entries. The value is carried as-is (a JSON literal).",
+      "range": ["rdf:JSON"],
+      "usedIn": ["opencerts:Testimonial"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:courseCode",
+      "@type": "rdf:Property",
+      "label": "Course code",
+      "comment": "The issuer's code for a course, module or subject.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:courseCredit",
+      "@type": "rdf:Property",
+      "label": "Course credit",
+      "comment": "The credit value of a course, module or subject, such as its credit units or modular credits.",
+      "range": ["schema:Number", "schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:cumulativeScore",
+      "@type": "rdf:Property",
+      "label": "Cumulative score",
+      "comment": "The recipient's overall score across the whole programme, such as a cumulative grade point average (GPA).",
+      "range": ["schema:Number"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:designation",
+      "@type": "rdf:Property",
+      "label": "Designation",
+      "comment": "The job title or position of the person who signs: the referee of a testimonial, or the signatory of a certificate of award.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:did",
+      "@type": "rdf:Property",
+      "label": "Recipient DID",
+      "comment": "A Decentralized Identifier (DID) of the recipient.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:examinationDate",
+      "@type": "rdf:Property",
+      "label": "Examination date",
+      "comment": "The date of the examination for a course, module or subject.",
+      "range": ["schema:DateTime"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:fieldOfStudy",
+      "@type": "rdf:Property",
+      "label": "Field of study",
+      "comment": "The field of study of the qualification, given as a code from a classification such as Singapore's SSEC-FOS or UNESCO's ISCED-F. It may be given more than once, to state equivalents in different classifications or each field of a multi-field qualification such as a double degree.",
+      "range": ["rdfs:Resource"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:fin",
+      "@type": "rdf:Property",
+      "label": "FIN",
+      "comment": "The recipient's Foreign Identification Number (FIN), the identity number Singapore issues to foreigners who hold a long-term pass.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript", "opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:frameworkName",
+      "@type": "rdf:Property",
+      "label": "Framework name",
+      "comment": "The name of the framework or classification a code comes from: for example SSEC-EQA or ISCED for a qualification level, SSEC-FOS or ISCED-F for a field of study, or the name of a skills framework. For a field of study, the name is prefixed with the scope of the framework.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:frameworkUri",
+      "@type": "rdf:Property",
+      "label": "Framework URI",
+      "comment": "A URI at which the skills framework is described.",
+      "range": ["schema:URL"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:frameworkVersion",
+      "@type": "rdf:Property",
+      "label": "Framework version",
+      "comment": "The version of the framework or classification named by frameworkName.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:grade",
+      "@type": "rdf:Property",
+      "label": "Grade",
+      "comment": "The grade the recipient was awarded for a course, module or subject, such as A or 4.0.",
+      "range": ["schema:Number", "schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:graduationDate",
+      "@type": "rdf:Property",
+      "label": "Graduation date",
+      "comment": "The date the recipient graduated from the course or programme.",
+      "range": ["schema:DateTime"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:instituteName",
+      "@type": "rdf:Property",
+      "label": "Institute name",
+      "comment": "The name of the school or institute at which the recipient made the achievement.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:languageMedium",
+      "@type": "rdf:Property",
+      "label": "Language medium",
+      "comment": "The language in which a course, module or subject was taught.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:nric",
+      "@type": "rdf:Property",
+      "label": "NRIC number",
+      "comment": "The recipient's National Registration Identity Card (NRIC) number, the identity number Singapore issues to its citizens and permanent residents.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript", "opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:qualificationLevel",
+      "@type": "rdf:Property",
+      "label": "Qualification level",
+      "comment": "The level of the qualification, given as a code from a framework such as Singapore's SSEC-EQA or UNESCO's ISCED. It may be given more than once, to state equivalent levels in different frameworks or each level of a multi-level qualification.",
+      "range": ["rdfs:Resource"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:recipient",
+      "@type": "rdf:Property",
+      "label": "Recipient",
+      "comment": "The person who receives the credential: the student, the award winner, or the person the testimonial is about.",
+      "range": ["rdfs:Resource"],
+      "usedIn": ["opencerts:Transcript", "opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:referee",
+      "@type": "rdf:Property",
+      "label": "Referee",
+      "comment": "The person who wrote the testimonial and vouches for the recipient.",
+      "range": ["rdfs:Resource"],
+      "usedIn": ["opencerts:Testimonial"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:relationship",
+      "@type": "rdf:Property",
+      "label": "Relationship to recipient",
+      "comment": "The referee's relationship to the recipient, such as teacher, co-worker, client or former employer.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Testimonial"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:role",
+      "@type": "rdf:Property",
+      "label": "Role",
+      "comment": "The position the recipient held, such as chairman, head prefect or regional director.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Testimonial"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:score",
+      "@type": "rdf:Property",
+      "label": "Score",
+      "comment": "The recipient's score for a course, module or subject, as a number or as text.",
+      "range": ["schema:Number", "schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:seal",
+      "@type": "rdf:Property",
+      "label": "Seal",
+      "comment": "An image of the official seal or stamp that accompanies the signature of the referee or signatory, as base64-encoded image data.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:sector",
+      "@type": "rdf:Property",
+      "label": "Sector",
+      "comment": "The industry or sector a skills framework is meant for.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:serialNumber",
+      "@type": "rdf:Property",
+      "label": "Serial number",
+      "comment": "The issuer's own identifier for the certificate, such as the certificate number printed on it. It is not the credential's id, which is generated when the credential is signed.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript", "opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:signature",
+      "@type": "rdf:Property",
+      "label": "Signatory",
+      "comment": "The person who signs the certificate of award, with their name, designation, signature image and seal.",
+      "range": ["rdfs:Resource"],
+      "usedIn": ["opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:signatureImage",
+      "@type": "rdf:Property",
+      "label": "Signature image",
+      "comment": "An image of the handwritten signature of the referee or signatory, as base64-encoded image data.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:skills",
+      "@type": "rdf:Property",
+      "label": "Skills",
+      "comment": "The skills and competencies the recipient acquired, each described against a skills framework such as Singapore's Skills Framework.",
+      "range": ["rdfs:Resource"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:studentId",
+      "@type": "rdf:Property",
+      "label": "Student ID",
+      "comment": "The student number the school or training centre assigned to the recipient.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript", "opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:testimonial",
+      "@type": "rdf:Property",
+      "label": "Testimonial details",
+      "comment": "Details of what the testimonial is about: the role the recipient held, the school or institute, what they achieved, and when.",
+      "range": ["rdfs:Resource"],
+      "usedIn": ["opencerts:Testimonial"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:transcript",
+      "@type": "rdf:Property",
+      "label": "Transcript entries",
+      "comment": "The courses, modules or subjects the recipient took, one entry for each, with its result.",
+      "range": ["rdfs:Resource"],
+      "usedIn": ["opencerts:Transcript"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+    {
+      "@id": "opencerts:uen",
+      "@type": "rdf:Property",
+      "label": "Unique Entity Number",
+      "comment": "The Unique Entity Number (UEN), the registration number Singapore issues to companies, businesses and other organisations. In OpenCerts credentials it identifies the issuing organisation, on the issuer. It is optional, since issuers registered outside Singapore have none.",
+      "range": ["schema:Text"],
+      "usedIn": ["opencerts:Transcript", "opencerts:Testimonial", "opencerts:CertificateOfAward"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    },
+
+    {
+      "@id": "opencerts:usedIn",
+      "@type": "owl:AnnotationProperty",
+      "label": "Used in",
+      "comment": "The OpenCerts document types whose context uses a term. This is an annotation of this vocabulary; it does not appear in credentials.",
+      "range": ["rdfs:Class"],
+      "isDefinedBy": "https://schema.opencerts.io/vocab"
+    }
+  ]
+}

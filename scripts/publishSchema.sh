@@ -46,3 +46,10 @@ copy "testimonials" "2.0"
 # copy certificate of awards
 copy "certificate-of-awards" "1.0"
 copy "certificate-of-awards" "2.0"
+
+# Publish the OpenCerts vocabulary, the namespace every opencerts: term in the
+# W3C VC contexts expands to (https://schema.opencerts.io/vocab#<term>).
+# The CloudFront function rewrites /vocab to /vocab/index.json.
+mkdir -p public/vocab
+echo "Moving schema/vocab/vocab.jsonld to public/vocab/index.json"
+cp schema/vocab/vocab.jsonld public/vocab/index.json

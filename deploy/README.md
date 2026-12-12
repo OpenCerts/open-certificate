@@ -82,3 +82,8 @@ aws cloudfront create-function \
 
 `example.json` and `context.json` are real files, so they are served directly
 and are unaffected by the rewrite.
+
+The OpenCerts vocabulary, the namespace every `opencerts:` term in the W3C VC
+contexts expands to (`https://schema.opencerts.io/vocab#<term>`), is served the
+same way: `publishSchema.sh` copies `schema/vocab/vocab.jsonld` to
+`public/vocab/index.json`, and the rewrite serves it at `/vocab`.

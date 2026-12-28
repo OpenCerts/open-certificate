@@ -27,7 +27,7 @@
             "url": { "type": "string", "examples": ["https://www.moe.gov.sg"] },
             "email": { "type": "string", "examples": ["registrar@moe.gov.sg"] }
           },
-          "required": ["id", "name", "uen"],
+          "required": ["id", "name"],
           "additionalProperties": false
         }
       ]
@@ -61,6 +61,12 @@
         "description": {
           "type": "string",
           "description": "certificate information"
+        },
+        "serialNumber": {
+          "type": "string",
+          "minLength": 1,
+          "description": "the issuer's own identifier for this certificate; replaces the root \"id\" of the OpenAttestation version (1.0), which a W3C VC now generates",
+          "examples": ["EAG171622"]
         },
         "recipient": {
           "type": "object",

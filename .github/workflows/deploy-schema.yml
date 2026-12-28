@@ -2,8 +2,8 @@ name: Deploy schemas
 
 # Publishes the JSON Schemas, examples and W3C VC contexts to S3 (behind
 # CloudFront).
-#   - DEV:  auto-deploys on push to develop             (DEV_* credentials)
-#   - PROD: manual only — run this workflow from master (AWS_* credentials)
+#   - DEV:  auto-deploys on push to develop             (dev AWS role, OIDC)
+#   - PROD: manual only — run this workflow from master (prod AWS role, OIDC)
 # workflow_dispatch deploys the environment matching the branch it is run from
 # (master -> production, anything else -> development).
 
@@ -23,6 +23,9 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets the job request a GitHub OIDC token to assume the AWS role
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,11 +43,11 @@ jobs:
       - name: Build public/ schema tree
         run: sh scripts/publishSchema.sh
 
-      - name: Configure AWS credentials
+      - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ github.ref == 'refs/heads/master' && secrets.AWS_ACCESS_KEY_ID || secrets.DEV_AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ github.ref == 'refs/heads/master' && secrets.AWS_SECRET_ACCESS_KEY || secrets.DEV_AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ github.ref == 'refs/heads/master' && secrets.AWS_OPENCERTS_ROLE_ARN_PROD || secrets.AWS_OPENCERTS_ROLE_ARN_DEV }}
+          role-session-name: open-certificate-schema-${{ github.run_id }}
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Sync to S3
